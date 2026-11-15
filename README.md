@@ -58,7 +58,7 @@ Word、OpenDocument、LaTeX 等 Pandoc 导出走独立模板/转换链，不能�
 mise install
 mise run build
 mise run check
-mise run fmt
+mise run fix
 ```
 
 `arkfield.scss` 是唯一需要维护的主题样式源码，构建产物为 `theme/*`。

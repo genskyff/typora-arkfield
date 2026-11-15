@@ -3,10 +3,10 @@
 oxfmt = "latest"
 
 [tasks.build]
-run = ["mise x -- sass --no-source-map arkfield.scss:theme/arkfield.css", "mise run fmt"]
+run = ["mise x -- sass --no-source-map arkfield.scss:theme/arkfield.css", "mise run fix"]
 
 [tasks.check]
-run = "mise x -- oxfmt --check"
+run = "oxfmt --check"
 
-[tasks.fmt]
-run = "mise x -- oxfmt"
+[tasks.fix]
+run = "oxfmt"
