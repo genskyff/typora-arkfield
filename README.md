@@ -61,7 +61,7 @@ mise run check
 mise run fix
 ```
 
-`arkfield.scss` 是唯一需要维护的主题样式源码，构建产物为 `theme/*`。
+`arkfield.scss` 是唯一需要维护的主题样式源码，构建产物为 `theme/arkfield.css`。
 
 修改 Sass 后重新编译并覆盖 CSS 与字体目录，并重新启动 Typora。通过“视图 → 开发者工具”检查编辑区和应用界面。导出问题应分别用 HTML 与 PDF 验证。
 
