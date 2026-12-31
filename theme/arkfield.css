@@ -13,7 +13,7 @@
 }
 @font-face {
   font-family: "Space Grotesk";
-  src: url("./arkfield/SpaceGrotesk-VF.ttf") format("truetype");
+  src: url("./arkfield/SpaceGrotesk-VF.woff2") format("woff2");
   font-style: normal;
   font-weight: 300 700;
 }
