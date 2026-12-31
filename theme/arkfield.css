@@ -210,7 +210,8 @@ body.typora-export {
   margin-top: 0.3rem;
   background: var(--ark-ink);
 }
-#write :is(p, blockquote, ul, ol, dl, table, figure, details) {
+#write :is(p, blockquote, ul, ol, dl, table, figure, details),
+#write :is(.md-fences, .md-math-block) {
   margin-block: 0.8rem;
 }
 #write p {
@@ -332,11 +333,13 @@ body.typora-export {
   color: var(--ark-ink);
 }
 #write :is(blockquote, details) > :first-child,
-#write .md-alert > :first-child {
+#write .md-alert > :first-child,
+#write blockquote > .md-hr:first-child > hr {
   margin-top: 0;
 }
 #write :is(blockquote, details) > :last-child,
-#write .md-alert > :last-child {
+#write .md-alert > :last-child,
+#write :is(blockquote, .md-alert) > .md-hr:last-child > hr {
   margin-bottom: 0;
 }
 #write .md-alert .md-alert-text {
@@ -412,9 +415,6 @@ body.typora-export {
   font-family: var(--ark-font-tech);
   font-weight: 700;
 }
-#write figure {
-  overflow-x: auto;
-}
 #write figure > table {
   margin-block: 0;
 }
@@ -446,6 +446,9 @@ body.typora-export {
   font-family: var(--ark-font-tech);
   font-weight: 700;
 }
+#write table thead th {
+  border-top-color: var(--ark-ink);
+}
 #write table tbody tr:nth-child(even) {
   background: rgba(25, 25, 25, 0.03);
 }
@@ -454,7 +457,6 @@ body.typora-export {
 }
 #write .md-fences:not(.md-fences-advanced) {
   position: relative;
-  margin-block: 0.8rem;
   padding: 0.3rem 1rem 0.12rem;
   color: var(--ark-ink);
   font-family: var(--ark-font-mono);
@@ -480,7 +482,6 @@ body.typora-export {
   background: var(--ark-paper);
 }
 #write .md-fences-advanced {
-  margin-block: 0.8rem;
   padding: 0.85rem 1rem 0.5rem;
 }
 #write .md-fences-advanced .md-diagram-panel {
@@ -644,7 +645,6 @@ body.typora-export {
   background: var(--ark-canvas);
 }
 #write .md-math-block {
-  margin-block: 0.8rem;
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--ark-ink);
   background:
@@ -1119,9 +1119,14 @@ footer.ty-footer {
   background: var(--ark-scrollbar);
 }
 
-.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container),
-.on-focus-mode li[cid]:not(.md-focus-container) {
+.on-focus-mode #write .md-end-block:not(.md-focus):not(.md-focus-container) {
   opacity: 0.28;
+}
+.on-focus-mode #write li[cid]:not(.md-focus-container)::marker {
+  color: rgba(25, 25, 25, 0.28);
+}
+.on-focus-mode #write :is(img, svg) {
+  opacity: 1;
 }
 
 body.typora-export {
@@ -1159,6 +1164,9 @@ body.typora-export #write {
 }
 
 @media screen {
+  .typora-print #write.is-node {
+    padding-inline: 0;
+  }
   #write .md-htmlblock:has(details, [style*="page-break-after"]) {
     padding: 0;
     border: 0;
