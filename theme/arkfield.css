@@ -84,19 +84,18 @@
 }
 
 html {
-  background: var(--ark-canvas);
   font-size: 17px;
 }
 
 html,
 body {
+  background: var(--ark-canvas);
   color: var(--ark-ink);
   font-family:
     "Inter", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 body {
-  background: var(--ark-canvas);
   line-height: 1.75;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
@@ -104,6 +103,10 @@ body {
 
 content {
   background-color: var(--ark-canvas);
+}
+
+content,
+body.typora-export {
   background-image:
     linear-gradient(rgba(25, 25, 25, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(25, 25, 25, 0.04) 1px, transparent 1px);
@@ -142,49 +145,53 @@ content {
 }
 #write h1 {
   margin: 2.2rem 0 1.1rem;
+  padding-bottom: 0.65rem;
   font-size: 2.15rem;
   letter-spacing: -0.025em;
 }
 #write h2 {
   margin: 1.85rem 0 0.9rem;
+  padding: 0 0 0.45rem 1rem;
   font-size: 1.55rem;
   letter-spacing: -0.015em;
 }
+#write :is(h3, h4, h5, h6) {
+  padding-left: 1rem;
+}
 #write h3 {
   margin: 1.55rem 0 0.75rem;
+  box-shadow: inset 3px 0 var(--ark-signal);
   font-size: 1.25rem;
   letter-spacing: 0;
 }
-#write h4 {
+#write :is(h4, h5, h6) {
   margin: 1.25rem 0 0.6rem;
   font-size: 1.08rem;
+}
+#write h4 {
+  box-shadow: inset 3px 0 var(--ark-ink);
   letter-spacing: 0;
 }
 #write h5 {
-  margin: 1.25rem 0 0.6rem;
-  font-size: 1.08rem;
+  box-shadow: inset 2px 0 var(--ark-signal);
   letter-spacing: 0.01em;
 }
 #write h6 {
-  margin: 1.25rem 0 0.6rem;
-  font-size: 1.08rem;
+  box-shadow: inset 2px 0 var(--ark-ink);
   letter-spacing: 0.02em;
 }
 #write :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
   margin-top: 1.1rem;
 }
-#write h1 {
-  padding-bottom: 0.65rem;
-}
-#write h1::after {
+#write :is(h1, h2)::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 4px;
+  height: 2px;
   background: var(--ark-signal-rule);
 }
-#write h2 {
-  padding: 0 0 0.45rem 1rem;
+#write h1::after {
+  height: 4px;
 }
 #write h2::before {
   content: "";
@@ -195,19 +202,6 @@ content {
   background: var(--ark-ink);
   box-shadow: 0.2rem 0.2rem 0 var(--ark-signal);
 }
-#write h2::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--ark-signal-rule);
-}
-#write :is(h3, h4, h5, h6) {
-  padding-left: 1rem;
-}
-#write h3 {
-  box-shadow: inset 3px 0 var(--ark-signal);
-}
 #write h3::after {
   content: "";
   display: block;
@@ -215,15 +209,6 @@ content {
   height: 2px;
   margin-top: 0.3rem;
   background: var(--ark-ink);
-}
-#write h4 {
-  box-shadow: inset 3px 0 var(--ark-ink);
-}
-#write h5 {
-  box-shadow: inset 2px 0 var(--ark-signal);
-}
-#write h6 {
-  box-shadow: inset 2px 0 var(--ark-ink);
 }
 #write :is(p, blockquote, ul, ol, dl, table, figure, details) {
   margin-block: 0.8rem;
@@ -291,10 +276,8 @@ content {
   text-underline-offset: 0.2em;
 }
 #write :is(sub, sup) {
-  color: inherit;
   font-family: inherit;
   font-size: 0.72em;
-  font-weight: inherit;
   line-height: 0;
 }
 #write ruby {
@@ -309,14 +292,16 @@ content {
   text-decoration-color: var(--ark-muted);
   text-underline-offset: 0.18em;
 }
-#write :is(code, tt) {
-  padding: 0.1em 0.35em;
+#write :is(code, tt, kbd) {
   border: 1px solid var(--ark-ink);
+  border-bottom-width: 2px;
   border-radius: 2px;
   background: var(--ark-paper);
-  border-bottom-width: 2px;
   color: var(--ark-ink);
   font-family: var(--ark-font-mono);
+}
+#write :is(code, tt) {
+  padding: 0.1em 0.35em;
   font-size: 0.875em;
 }
 #write :is(pre, .md-fences) :is(code, tt) {
@@ -327,13 +312,7 @@ content {
 }
 #write kbd {
   padding: 0.12em 0.45em;
-  border: 1px solid var(--ark-ink);
-  border-bottom-width: 2px;
-  border-radius: 2px;
-  background: var(--ark-paper);
   box-shadow: none;
-  color: var(--ark-ink);
-  font-family: var(--ark-font-mono);
   font-size: 0.78em;
 }
 #write mark {
@@ -347,20 +326,16 @@ content {
   border-left: 3px solid var(--ark-signal);
   background: rgba(255, 250, 0, 0.05);
 }
-#write blockquote > :first-child {
-  margin-top: 0;
-}
-#write blockquote > :last-child {
-  margin-bottom: 0;
-}
 #write .md-alert {
   padding: 0.8rem 1rem;
   border-left-width: 3px;
   color: var(--ark-ink);
 }
+#write :is(blockquote, details) > :first-child,
 #write .md-alert > :first-child {
   margin-top: 0;
 }
+#write :is(blockquote, details) > :last-child,
 #write .md-alert > :last-child {
   margin-bottom: 0;
 }
@@ -415,19 +390,17 @@ content {
   border: 0;
   background: linear-gradient(90deg, var(--ark-signal) 0 2rem, var(--ark-ink) 2rem);
 }
-#write details {
-  padding: 0.65rem 0.8rem;
+#write details,
+#write :is(.md-rawblock, .md-fences-advanced),
+#write .md-fences:not(.md-fences-advanced) {
   border: 1px solid var(--ark-rule);
   border-top: 0;
   background:
     var(--ark-signal-rule) top / 100% 2px no-repeat,
     var(--ark-paper);
 }
-#write details > :first-child {
-  margin-top: 0;
-}
-#write details > :last-child {
-  margin-bottom: 0;
+#write details {
+  padding: 0.65rem 0.8rem;
 }
 #write details[open] > summary {
   margin-bottom: 0.6rem;
@@ -445,8 +418,7 @@ content {
 #write figure > table {
   margin-block: 0;
 }
-#write figcaption,
-#write caption {
+#write :is(figcaption, caption) {
   padding: 0.45rem 0;
   color: var(--ark-muted);
   font-size: 0.8rem;
@@ -469,7 +441,6 @@ content {
   vertical-align: top;
 }
 #write table th {
-  border-color: var(--ark-rule);
   background: rgba(25, 25, 25, 0.05);
   color: var(--ark-ink);
   font-family: var(--ark-font-tech);
@@ -485,11 +456,6 @@ content {
   position: relative;
   margin-block: 0.8rem;
   padding: 0.3rem 1rem 0.12rem;
-  border: 1px solid var(--ark-rule);
-  border-top: 0;
-  background:
-    var(--ark-signal-rule) top / 100% 2px no-repeat,
-    var(--ark-paper);
   color: var(--ark-ink);
   font-family: var(--ark-font-mono);
   font-size: 0.88rem;
@@ -510,17 +476,12 @@ content {
 #write .md-fences:not(.md-fences-advanced) .CodeMirror-lines {
   padding-block: 0.3rem 0.12rem;
 }
-#write .md-fences :is(.CodeMirror, .CodeMirror-scroll, .CodeMirror-gutters) {
+#write .md-fences .CodeMirror {
   background: var(--ark-paper);
 }
 #write .md-fences-advanced {
   margin-block: 0.8rem;
   padding: 0.85rem 1rem 0.5rem;
-  border: 1px solid var(--ark-rule);
-  border-top: 0;
-  background:
-    var(--ark-signal-rule) top / 100% 2px no-repeat,
-    var(--ark-paper);
 }
 #write .md-fences-advanced .md-diagram-panel {
   margin: 0;
@@ -545,7 +506,8 @@ content {
 #write pre.md-meta-block :is(.md-meta, .md-blockmeta) {
   color: var(--ark-ink);
 }
-#write :is(.md-comment, .md-tag, .md-attr, .md-blockmeta) {
+#write :is(.md-comment, .md-tag, .md-attr, .md-blockmeta),
+#write .md-image > .md-meta {
   color: var(--ark-muted);
   font-family: var(--ark-font-mono);
 }
@@ -563,16 +525,10 @@ content {
 #write :is(.md-def-link, .md-def-footnote) .md-def-name::after {
   position: static;
   color: var(--ark-char);
-  font-family: var(--ark-font-mono);
 }
 #write .md-rawblock {
   padding: 0.85rem 1rem;
-  border: 1px solid var(--ark-rule);
   border-radius: 2px;
-  border-top: 0;
-  background:
-    var(--ark-signal-rule) top / 100% 2px no-repeat,
-    var(--ark-paper);
 }
 #write .md-rawblock-container > :first-child {
   margin-top: 0;
@@ -580,8 +536,7 @@ content {
 #write .md-rawblock-container > :last-child {
   margin-bottom: 0;
 }
-#write .md-rawblock-input,
-#write .md-htmlblock {
+#write :is(.md-rawblock-input, .md-htmlblock) {
   color: var(--ark-ink);
   font-family: var(--ark-font-mono);
 }
@@ -656,7 +611,6 @@ content {
   padding-left: 3.75rem;
 }
 #write .md-toc .md-toc-inner {
-  display: block;
   margin-left: 0;
   color: var(--ark-ink);
   line-height: 1.5;
@@ -680,10 +634,6 @@ content {
   max-width: 100%;
   border: 1px solid var(--ark-rule);
 }
-#write .md-image > .md-meta {
-  color: var(--ark-muted);
-  font-family: var(--ark-font-mono);
-}
 #write .md-img-error > .md-meta {
   color: var(--ark-error);
 }
@@ -697,7 +647,6 @@ content {
   margin-block: 0.8rem;
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--ark-ink);
-  border-top: 0;
   background:
     var(--ark-signal-rule) top / 100% 2px no-repeat,
     var(--ark-paper);
@@ -705,11 +654,11 @@ content {
 #write .md-inline-math-container {
   color: var(--ark-ink);
 }
-#write :is(.md-task-list-item, .task-list-item) {
+#write .task-list-item {
   position: relative;
   list-style: none;
 }
-#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"] {
+#write .task-list-item > input[type="checkbox"] {
   position: absolute;
   top: 0.875em;
   left: 0;
@@ -727,7 +676,7 @@ content {
   place-content: center;
   transform: translateY(-50%);
 }
-#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"]::after {
+#write .task-list-item > input[type="checkbox"]::after {
   content: "";
   width: 0.25rem;
   height: 0.5rem;
@@ -736,84 +685,35 @@ content {
   opacity: 0;
   transform: translateY(-0.06rem) rotate(45deg);
 }
-#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"]:checked,
-#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"][checked] {
+#write .task-list-item > input[type="checkbox"]:is(:checked, [checked]) {
   background: var(--ark-signal);
 }
-#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"]:checked::after,
-#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"][checked]::after {
+#write .task-list-item > input[type="checkbox"]:is(:checked, [checked])::after {
   opacity: 1;
 }
 
-#write ul > li:not(.md-task-list-item, .task-list-item)::marker {
+#write ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul ul ul ul ul > li:not(.task-list-item)::marker {
   content: "●  ";
   font-family: "Inter", sans-serif;
   font-size: 0.5em;
 }
 
-#write ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
+#write ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul ul ul ul ul ul > li:not(.task-list-item)::marker {
   content: "○  ";
-  font-family: "Inter", sans-serif;
   font-size: 0.6em;
 }
 
-#write ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
+#write ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul ul ul ul > li:not(.task-list-item)::marker,
+#write ul ul ul ul ul ul ul ul ul ul ul ul > li:not(.task-list-item)::marker {
   content: "■  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.6em;
-}
-
-#write ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "●  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.5em;
-}
-
-#write ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "○  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.6em;
-}
-
-#write ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "■  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.6em;
-}
-
-#write ul ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "●  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.5em;
-}
-
-#write ul ul ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "○  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.6em;
-}
-
-#write ul ul ul ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "■  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.6em;
-}
-
-#write ul ul ul ul ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "●  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.5em;
-}
-
-#write ul ul ul ul ul ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "○  ";
-  font-family: "Inter", sans-serif;
-  font-size: 0.6em;
-}
-
-#write ul ul ul ul ul ul ul ul ul ul ul ul > li:not(.md-task-list-item, .task-list-item)::marker {
-  content: "■  ";
-  font-family: "Inter", sans-serif;
   font-size: 0.6em;
 }
 
@@ -833,7 +733,7 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   border-collapse: separate;
   background: none;
 }
-#write .md-grid-board :is(td, th) {
+#write .md-grid-board td {
   padding: 0;
   border: 0;
 }
@@ -854,20 +754,16 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
 #write .md-grid-board a {
   text-decoration: none;
 }
-#write .md-grid-board :is(a.md-active, a:hover),
-#write .md-grid-board tr[row="1"] :is(a.md-active, a:hover) {
+#write .md-grid-board :is(a.md-active, a:hover) {
   border-color: var(--ark-ink);
   background: var(--ark-ink);
 }
 
 #write .md-grid-board-wrap .popover-title {
   padding: 0.4rem 0.6rem;
-  border-radius: 0;
 }
 #write .md-grid-board-wrap input {
   padding: 0 0.2em;
-  border: 1px solid var(--ark-rule);
-  background: var(--ark-paper);
   font-family: var(--ark-font-mono);
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
@@ -891,62 +787,37 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   color: var(--ark-ink);
   font-family: var(--ark-font-mono);
 }
-.cm-s-inner .CodeMirror-gutters,
-.cm-s-typora-default .CodeMirror-gutters {
+:is(.cm-s-inner, .cm-s-typora-default) .CodeMirror-gutters {
   border-right: 2px solid var(--ark-rule);
   margin-right: 0;
   background: var(--ark-paper);
 }
-.cm-s-inner .CodeMirror-linenumber,
-.cm-s-typora-default .CodeMirror-linenumber {
+:is(.cm-s-inner, .cm-s-typora-default) .CodeMirror-linenumber {
   padding: 0 0.1rem 0 0.35rem;
   color: var(--ark-muted);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
-.cm-s-inner .cm-comment,
-.cm-s-typora-default .cm-comment {
+:is(.cm-s-inner, .cm-s-typora-default) .cm-comment {
   color: var(--ark-comment);
 }
-.cm-s-inner .cm-string,
-.cm-s-inner .cm-string-2,
-.cm-s-inner .cm-attribute,
-.cm-s-inner .cm-link,
-.cm-s-typora-default .cm-string,
-.cm-s-typora-default .cm-string-2,
-.cm-s-typora-default .cm-attribute,
-.cm-s-typora-default .cm-link {
+:is(.cm-s-inner, .cm-s-typora-default) :is(.cm-string, .cm-string-2, .cm-attribute, .cm-link) {
   color: var(--ark-verified);
 }
-.cm-s-inner .cm-number,
-.cm-s-inner .cm-atom,
-.cm-s-inner .cm-builtin,
-.cm-s-typora-default .cm-number,
-.cm-s-typora-default .cm-atom,
-.cm-s-typora-default .cm-builtin {
+:is(.cm-s-inner, .cm-s-typora-default) :is(.cm-number, .cm-atom, .cm-builtin) {
   color: var(--ark-warning);
 }
-.cm-s-inner .cm-def,
-.cm-s-inner .cm-variable-2,
-.cm-s-inner .cm-variable-3,
-.cm-s-inner .cm-property,
-.cm-s-typora-default .cm-def,
-.cm-s-typora-default .cm-variable-2,
-.cm-s-typora-default .cm-variable-3,
-.cm-s-typora-default .cm-property {
+:is(.cm-s-inner, .cm-s-typora-default) :is(.cm-def, .cm-variable-2, .cm-variable-3, .cm-property) {
   color: var(--ark-info);
 }
-.cm-s-inner :is(.cm-keyword, .cm-operator, .cm-tag, .cm-qualifier),
-.cm-s-typora-default :is(.cm-keyword, .cm-operator, .cm-tag, .cm-qualifier) {
+:is(.cm-s-inner, .cm-s-typora-default) :is(.cm-keyword, .cm-operator, .cm-tag, .cm-qualifier) {
   color: var(--ark-ink);
   font-weight: 700;
 }
-.cm-s-inner .CodeMirror-cursor,
-.cm-s-typora-default .CodeMirror-cursor {
+:is(.cm-s-inner, .cm-s-typora-default) .CodeMirror-cursor {
   border-left: 2px solid var(--ark-ink);
 }
-.cm-s-inner .cm-error,
-.cm-s-typora-default .cm-error {
+:is(.cm-s-inner, .cm-s-typora-default) .cm-error {
   background: var(--ark-error);
   color: var(--ark-paper);
 }
@@ -958,7 +829,6 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   max-width: 980px;
   margin-inline: auto;
   background: var(--ark-paper);
-  color: var(--ark-ink);
 }
 #typora-source .cm-header {
   color: var(--ark-ink);
@@ -975,7 +845,7 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   color: var(--ark-muted);
 }
 
-:is(.code-tooltip, .md-table-resize-popover, .md-toc-tooltip, .md-rawblock-tooltip) {
+:is(.code-tooltip, .md-toc-tooltip, .md-rawblock-tooltip) {
   border-color: var(--ark-rule);
   border-radius: 2px;
   background: var(--ark-paper);
@@ -992,14 +862,7 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   font-family: var(--ark-font-mono);
 }
 
-.ty-table-edit button:hover,
-.md-rawblock-tooltip-btn:hover {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-
-.md-image-btn:hover,
-.md-image-btn.selected {
+.md-image-btn:is(:hover, .selected) {
   background: var(--ark-ink);
 }
 
@@ -1012,52 +875,19 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   font-family: var(--ark-font-tech);
 }
 
-.ty-editor-toolbar {
-  border: 1px solid var(--ark-ink);
-  border-radius: 2px;
-  background: var(--ark-paper);
-  color: var(--ark-ink);
-  filter: none;
-  box-shadow: 5px 5px 0 rgba(25, 25, 25, 0.12);
-}
-
-.ty-editor-toolbar-btn {
-  border-radius: 1px;
-}
-.ty-editor-toolbar-btn:is(.hover, :hover) {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-  opacity: 1;
-}
-.ty-editor-toolbar-btn.active {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-  opacity: 1;
-}
-
-.ty-editor-toolbar-divider,
-.ty-editor-toolbar-menu-divider {
-  background: var(--ark-rule);
-}
-
+.ty-editor-toolbar,
 .ty-editor-toolbar-menu {
   border: 1px solid var(--ark-ink);
   border-radius: 2px;
   background: var(--ark-paper);
+  color: var(--ark-ink);
   filter: none;
   box-shadow: 5px 5px 0 rgba(25, 25, 25, 0.12);
 }
 
+.ty-editor-toolbar-btn,
 .ty-editor-toolbar-menu-item {
   border-radius: 1px;
-}
-.ty-editor-toolbar-menu-item:hover {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-.ty-editor-toolbar-menu-item.active {
-  background: var(--ark-active);
-  color: var(--ark-ink);
 }
 
 .ty-editor-toolbar-tooltip {
@@ -1065,6 +895,42 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   background: var(--ark-ink);
   color: var(--ark-paper);
   box-shadow: none;
+}
+
+.ty-editor-toolbar-divider,
+.ty-editor-toolbar-menu-divider,
+.dropdown-menu .divider {
+  background: var(--ark-rule);
+}
+
+.md-rawblock-tooltip-btn:hover,
+.ty-editor-toolbar-btn:is(.hover, :hover),
+.ty-editor-toolbar-menu-item:hover,
+:is(.outline-item, .file-list-item, .file-node-content, .ty-search-item):hover,
+.dropdown-menu > li > a:hover,
+.ty-spell-check-panel-item:hover,
+.ty-preferences :is(.nav-group-item, .export-item):hover:not(.active),
+#ty-preview-pill .ty-preview-btn:is(:hover, :active),
+#ty-preview-open-menu li:hover {
+  background: var(--ark-hover);
+  color: var(--ark-ink);
+}
+
+.ty-editor-toolbar-btn.active,
+.ty-editor-toolbar-menu-item.active,
+.ty-search-item.select,
+.outline-item.outline-item-active,
+.ty-outline-hit,
+.typora-quick-open-item.active,
+.dropdown-menu > .active > a,
+.ty-spell-check-panel-item.ty-active,
+.typora-sourceview-on #toggle-sourceview-btn,
+.on-focus-mode #toggle-focus-mode-btn,
+.ty-on-typewriter-mode #toggle-typewriter-mode-btn,
+.ty-preferences :is(.nav-group-item, .export-item).active,
+.ty-preferences .export-items-list-control {
+  background: var(--ark-active);
+  color: var(--ark-ink);
 }
 
 #typora-sidebar {
@@ -1075,7 +941,10 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
 
 .sidebar-tabs,
 .sidebar-footer,
-.ty-sidebar-search-panel {
+.ty-sidebar-search-panel,
+.modal-header,
+.modal-footer,
+#ty-preview-open-menu li.separator {
   border-color: var(--ark-rule);
 }
 
@@ -1084,27 +953,12 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   color: var(--ark-ink);
 }
 
-:is(.outline-item, .file-list-item, .file-node-content, .ty-search-item):hover {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-
-:is(.file-list-item.active, .file-list-item.select),
-.file-tree-node:is(.active, .select) > .file-node-background,
+.file-list-item:is(.active, .select),
+.file-tree-node.select > .file-node-background,
 .file-library-node.active > .file-node-background {
   background: var(--ark-active);
   color: var(--ark-ink);
   border-left: 3px solid var(--ark-ink);
-}
-
-.ty-search-item.select {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-}
-
-.outline-item.outline-item-active {
-  background: var(--ark-active);
-  color: var(--ark-ink);
 }
 
 .outline-item:hover,
@@ -1120,19 +974,11 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   font-weight: 700;
 }
 
-.ty-outline-hit {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-}
-
 #typora-quick-open,
 .modal-content,
 .popover,
-.context-menu,
 .dropdown-menu,
-.auto-suggest-container,
-#footer-word-count-info,
-#spell-check-panel {
+.auto-suggest-container {
   border: 1px solid var(--ark-rule);
   border-radius: 2px;
   background: var(--ark-paper);
@@ -1148,35 +994,14 @@ body:not(.typora-export) #write figure:has(.ty-table-edit) > table {
   box-shadow: none;
 }
 
-:is(.dropdown-menu, .context-menu) > li > a:hover,
-.ty-spell-check-panel-item:hover {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-
-.typora-quick-open-item.active,
-:is(.dropdown-menu, .context-menu) > .active > a,
-.ty-spell-check-panel-item.ty-active {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-}
-
-:is(.dropdown-menu, .context-menu) .divider {
-  background: var(--ark-rule);
-}
-
 .modal-backdrop.in {
   background: var(--ark-paper);
   opacity: 0.82;
 }
 
-.modal-header,
-.modal-footer {
-  border-color: var(--ark-rule);
-}
-
 .btn,
-button {
+button,
+.theme-preview-div {
   border-radius: 2px;
 }
 
@@ -1223,13 +1048,6 @@ footer.ty-footer {
   background: var(--ark-paper);
 }
 
-.typora-sourceview-on #toggle-sourceview-btn,
-.on-focus-mode #toggle-focus-mode-btn,
-.ty-on-typewriter-mode #toggle-typewriter-mode-btn {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-}
-
 .megamenu-menu {
   border-right: 1px solid var(--ark-ink);
   background: var(--ark-ink);
@@ -1246,8 +1064,7 @@ footer.ty-footer {
   color: var(--ark-paper);
 }
 
-.megamenu-content,
-.megamenu-menu-section {
+.megamenu-content {
   background-color: var(--ark-paper);
   background-image: none;
   color: var(--ark-ink);
@@ -1258,41 +1075,17 @@ footer.ty-footer {
   border-radius: 2px;
 }
 
-.theme-preview-div {
-  border-radius: 2px;
-}
 .theme-preview-div:is(:hover, .active) {
   border-color: var(--ark-ink);
 }
 
-.ty-preferences .window-content {
+.ty-preferences .window-content,
+#ty-preview {
   background: var(--ark-canvas);
-  color: var(--ark-ink);
-}
-.ty-preferences .nav-group-item.active {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-}
-.ty-preferences .nav-group-item:hover:not(.active) {
-  background: var(--ark-hover);
   color: var(--ark-ink);
 }
 .ty-preferences .export-detail {
   background: none;
-  color: var(--ark-ink);
-}
-.ty-preferences .export-item.active,
-.ty-preferences .export-items-list-control {
-  background: var(--ark-active);
-  color: var(--ark-ink);
-}
-.ty-preferences .export-item:hover:not(.active) {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-
-#ty-preview {
-  background: var(--ark-canvas);
   color: var(--ark-ink);
 }
 
@@ -1309,20 +1102,6 @@ footer.ty-footer {
   background: var(--ark-paper);
   box-shadow: 4px 4px 0 rgba(25, 25, 25, 0.12);
   backdrop-filter: none;
-}
-
-#ty-preview-pill .ty-preview-btn:hover,
-#ty-preview-pill .ty-preview-btn:active {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-
-#ty-preview-open-menu li:hover {
-  background: var(--ark-hover);
-  color: var(--ark-ink);
-}
-#ty-preview-open-menu li.separator {
-  border-color: var(--ark-rule);
 }
 
 ::-webkit-scrollbar {
@@ -1344,16 +1123,9 @@ footer.ty-footer {
 .on-focus-mode li[cid]:not(.md-focus-container) {
   opacity: 0.28;
 }
-.on-focus-mode :is(.md-focus, .md-focus-container) {
-  opacity: 1;
-}
 
 body.typora-export {
   background-color: #fff;
-  background-image:
-    linear-gradient(rgba(25, 25, 25, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(25, 25, 25, 0.04) 1px, transparent 1px);
-  background-size: 5.5rem 5.5rem;
 }
 body.typora-export #write {
   min-width: 0;
@@ -1461,7 +1233,6 @@ body.typora-export #write {
   #write {
     border: 0;
     background: #fff;
-    color: #000;
   }
   #write {
     max-width: none;
@@ -1470,8 +1241,8 @@ body.typora-export #write {
   }
   #write :is(h1, h2, h3, h4, h5, h6) {
     break-after: avoid-page;
-    break-inside: avoid-page;
   }
+  #write :is(h1, h2, h3, h4, h5, h6, tr),
   #write :is(pre, blockquote, img, svg, .md-alert, .md-math-block, .md-diagram-panel) {
     break-inside: avoid-page;
   }
@@ -1493,12 +1264,6 @@ body.typora-export #write {
   }
   #write table {
     break-inside: auto;
-  }
-  #write thead {
-    display: table-header-group;
-  }
-  #write tr {
-    break-inside: avoid-page;
   }
   #write a {
     color: #000;
