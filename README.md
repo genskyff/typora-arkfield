@@ -56,14 +56,13 @@ Word、OpenDocument、LaTeX 等 Pandoc 导出走独立模板/转换链，不能�
 
 ```shell
 mise install
-mise run build
 mise run check
 mise run fix
 ```
 
-`arkfield.scss` 是唯一需要维护的主题样式源码，构建产物为 `theme/arkfield.css`。
+`theme/arkfield.css` 是唯一需要维护的主题样式源码。
 
-修改 Sass 后重新编译并覆盖 CSS 与字体目录，并重新启动 Typora。通过“视图 → 开发者工具”检查编辑区和应用界面。导出问题应分别用 HTML 与 PDF 验证。
+修改后把 `theme` 目录里的 CSS 与字体目录复制到 Typora 主题文件夹，并重新启动 Typora。通过“视图 → 开发者工具”检查编辑区和应用界面。导出问题应分别用 HTML 与 PDF 验证。
 
 ## 参考
 
