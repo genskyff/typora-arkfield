@@ -15,7 +15,7 @@
 - 在 Windows 和 Linux 上导出 PDF 或打印时，过宽的表格不再缩得太小，A4 纸上的表格文字比之前大两成左右，正文大小不变。在比 A4 窄的纸上，带这类表格的文档会整体缩得比之前更小（[1f23f5b](https://github.com/genskyff/typora-arkfield/commit/1f23f5b)）。
 - 过宽的表格在 PDF 里缩小后，表头上方的黑线不再消失（[1f23f5b](https://github.com/genskyff/typora-arkfield/commit/1f23f5b)）。
 
-## [1.0.0](https://github.com/genskyff/typora-arkfield/releases/tag/v1.0.0) - 2026-10-09
+## [1.0.0](https://github.com/genskyff/typora-arkfield/releases/tag/1.0.0) - 2026-10-09
 
 ### 新增
 
