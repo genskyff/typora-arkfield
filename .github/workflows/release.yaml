@@ -34,9 +34,15 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: zip -r "../arkfield-$TAG.zip" .
 
+      - name: Extract release notes
+        run: |
+          if [ -f CHANGELOG.md ]; then awk -v header="## [$GITHUB_REF_NAME]" 'index($0, header) == 1 { found = 1; next } found && /^## \[[0-9]/ { exit } found' CHANGELOG.md; fi > notes.md
+          [ -s notes.md ] || echo "::warning::CHANGELOG.md 中没有 $GITHUB_REF_NAME 的条目"
+
       - name: Publish release
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
+          body_path: notes.md
           files: arkfield-*.zip
           generate_release_notes: true
           fail_on_unmatched_files: true
