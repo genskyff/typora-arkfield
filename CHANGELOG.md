@@ -1,7 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
 ## [1.0.1](https://github.com/genskyff/typora-arkfield/releases/tag/1.0.1) - 2027-01-01
 
 ### 变更
